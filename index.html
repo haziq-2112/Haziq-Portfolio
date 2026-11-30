@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Muhamad Haziq’s multimedia portfolio featuring an interactive e-book, 3D characters and a coastal environment.">
+
+    <title>Muhamad Haziq | Multimedia Portfolio</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Viewer untuk model GLB -->
+    <script type="module"
+            src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js">
+    </script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- MENU UTAMA -->
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+            <a class="brand"
+               href="#home"
+               aria-label="Muhamad Haziq, homepage">
+                MH.
+            </a>
+
+            <div class="nav-links">
+                <a href="#home">Homepage</a>
+                <a href="#biodata">My Biodata</a>
+                <a href="#portfolio">My Portfolio</a>
+                <a href="#video">My Video</a>
+                <a href="#comments">Your Comments</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+
+        <!-- HOMEPAGE (MUHAMAD HAZIQ statik) -->
+        <section class="hero"
+                 id="home"
+                 aria-labelledby="hero-title">
+
+            <p class="hero-role">
+                Multimedia Technology Student<br>
+                UMS Labuan
+            </p>
+
+            <h1 class="hero-title" id="hero-title">MUHAMAD HAZIQ</h1>
+
+            <img class="hero-portrait"
+                 src="assets/images/haziq-cutout.png"
+                 alt="Muhamad Haziq wearing a black suit">
+
+            <a class="scroll-link" href="#biodata">
+                Scroll down
+                <span aria-hidden="true">↓</span>
+            </a>
+        </section>
+
+
+        <!-- MY BIODATA -->
+        <section class="chapter chapter-green"
+                 id="biodata"
+                 aria-labelledby="biodata-title">
+
+            <div class="chapter-inner">
+                <div class="biodata-grid">
+                    <div class="biodata-intro">
+                        <div class="editorial-head">
+                            <span class="editorial-arrow" aria-hidden="true">↗</span>
+
+                            <div>
+                                <h2 id="biodata-title">/MY BIODATA</h2>
+
+                                <p class="editorial-lead">
+                                    I’m Muhamad Haziq, a Multimedia Technology student
+                                    from Tuaran, Sabah. I study at Universiti Malaysia
+                                    Sabah in Labuan, where I work with digital books,
+                                    3D characters and interactive environments.
+                                </p>
+                            </div>
+                        </div>
+
+                        <a class="project-link biodata-page-link" href="biodata.html">
+                            Open biodata page ↗
+                        </a>
+                    </div>
+
+                    <div class="biodata-schedule">
+                        <h3 id="timetable-title">My Class Timetable</h3>
+
+                        <div class="timetable-wrap"
+                             role="region"
+                             aria-labelledby="timetable-title"
+                             tabindex="0">
+
+                            <table class="timetable">
+                                <caption>Semester 1, 2026/2027 · Section 1</caption>
+
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Day</th>
+                                        <th scope="col">Time</th>
+                                        <th scope="col">Course</th>
+                                        <th scope="col">Class</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr>
+                                        <td>Monday</td>
+                                        <td>8:00 am – 11:00 am</td>
+                                        <td>IM22503 · Multimedia Web Programming</td>
+                                        <td>Lecture</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Monday</td>
+                                        <td>2:00 pm – 5:00 pm</td>
+                                        <td>IM22503 · Multimedia Web Programming</td>
+                                        <td>Tutorial</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Tuesday</td>
+                                        <td>9:00 am – 10:00 am</td>
+                                        <td>IT32603 · Augmented Reality</td>
+                                        <td>Tutorial</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Wednesday</td>
+                                        <td>8:00 am – 11:00 am</td>
+                                        <td>IM32303 · Computer Graphics</td>
+                                        <td>Lecture</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Thursday</td>
+                                        <td>9:30 am – 11:00 am</td>
+                                        <td>IM32303 · Computer Graphics</td>
+                                        <td>Tutorial</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Thursday</td>
+                                        <td>2:00 pm – 5:00 pm</td>
+                                        <td>IT32603 · Augmented Reality</td>
+                                        <td>Lecture</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Friday</td>
+                                        <td>8:00 am – 11:00 am</td>
+                                        <td>IP00903 · Principles of Accounting</td>
+                                        <td>Lecture</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Friday</td>
+                                        <td>2:00 pm – 5:00 pm</td>
+                                        <td>IT32503 · Cyber Security</td>
+                                        <td>Lecture</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- MY PORTFOLIO -->
+        <section class="chapter chapter-cream"
+                 id="portfolio"
+                 aria-labelledby="portfolio-title">
+
+            <div class="chapter-inner">
+                <div class="portfolio-layout">
+                    <div class="portfolio-left">
+                        <h2 id="portfolio-title">My Portfolio</h2>
+                        <h3>Kisah Pulau Mayat Labuan</h3>
+
+                        <p>
+                            Our group is bringing a Labuan folktale into an interactive
+                            storybook. Open the e-book to follow Nilam and Anding’s
+                            story, or select a model to explore it in 3D.
+                        </p>
+
+                        <!-- Galeri: swipe pada telefon, anak panah pada laptop -->
+                        <div class="gallery-shell">
+                            <div class="gallery-controls">
+                                <button id="gallery-prev"
+                                        type="button"
+                                        aria-label="Previous project"
+                                        aria-controls="project-strip"
+                                        disabled>
+                                    ‹
+                                </button>
+
+                                <button id="gallery-next"
+                                        type="button"
+                                        aria-label="Next project"
+                                        aria-controls="project-strip">
+                                    ›
+                                </button>
+                            </div>
+
+                            <div class="project-strip"
+                                 id="project-strip"
+                                 role="region"
+                                 aria-label="Project gallery"
+                                 tabindex="0">
+
+                                <!-- Kad 1: e-book -->
+                                <a class="gallery-tile"
+                                   href="https://heyzine.com/flip-book/20bb2e76b5.html"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+
+                                    <img id="ebook-cover"
+                                         src="assets/images/pulau-mayat-cover.png"
+                                         alt="Kisah Pulau Mayat Labuan"
+                                         width="1410"
+                                         height="2000"
+                                         loading="lazy">
+
+                                    <span class="card-caption">
+                                        Read the e-book
+                                        <span aria-hidden="true">↗</span>
+                                    </span>
+                                </a>
+
+                                <!-- Kad 2: Nilam -->
+                                <button class="gallery-tile"
+                                        type="button"
+                                        data-model="assets/models/Nilam.glb"
+                                        aria-controls="portfolio-viewer">
+
+                                    <strong class="model-name">Nilam</strong>
+
+                                    <span class="card-caption">
+                                        View 3D character
+                                        <span aria-hidden="true">↓</span>
+                                    </span>
+                                </button>
+
+                                <!-- Kad 3: Anding -->
+                                <button class="gallery-tile anding-card"
+                                        type="button"
+                                        data-model="assets/models/Anding.glb"
+                                        aria-controls="portfolio-viewer">
+
+                                    <strong class="model-name">Anding</strong>
+
+                                    <span class="card-caption">
+                                        View 3D character
+                                        <span aria-hidden="true">↓</span>
+                                    </span>
+                                </button>
+
+                                <!-- Kad 4: environment -->
+                                <button class="gallery-tile environment-card"
+                                        type="button"
+                                        data-model="assets/models/3D-Enviroment.glb"
+                                        aria-controls="portfolio-viewer">
+
+                                    <strong class="model-name">Labuan</strong>
+
+                                    <span class="card-caption">
+                                        View 3D environment
+                                        <span aria-hidden="true">↓</span>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Viewer yang dikongsi oleh ketiga-tiga kad model -->
+                    <div id="model-viewer-box" class="portfolio-right">
+                        <h3>Explore the 3D Models</h3>
+
+                        <label for="model-choice">Choose a model:</label>
+
+                        <select id="model-choice">
+                            <option value="assets/models/Nilam.glb">Nilam</option>
+                            <option value="assets/models/Anding.glb">Anding</option>
+                            <option value="assets/models/3D-Enviroment.glb">
+                                3D Environment
+                            </option>
+                        </select>
+
+                        <p id="model-controls" style="margin-top: 14px;">
+                            Drag to rotate. Scroll or pinch to zoom.
+                        </p>
+
+                        <model-viewer
+                            id="portfolio-viewer"
+                            src="assets/models/Nilam.glb"
+                            alt="3D model of Nilam"
+                            aria-describedby="model-controls"
+                            camera-controls
+                            touch-action="pan-y"
+                            loading="lazy">
+                        </model-viewer>
+
+                        <p id="model-status" role="status"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- MY VIDEO -->
+        <section class="chapter chapter-bordo"
+                 id="video"
+                 aria-labelledby="video-title">
+
+            <div class="chapter-inner">
+                <div class="video-grid">
+                    <div class="video-info">
+                        <h2 id="video-title">My Video</h2>
+                        <p>
+                            Watch my multimedia showcase video highlighting my projects,
+                            visual storytelling, and interactive creations.
+                        </p>
+                    </div>
+
+                    <div class="video-player-wrap">
+                        <video class="portfolio-video"
+                               controls
+                               playsinline
+                               preload="metadata"
+                               aria-label="Muhamad Haziq’s portfolio video">
+                            <source src="assets/videos/haziq-video.mp4" type="video/mp4">
+                            <a href="assets/videos/haziq-video.mp4">Open the video file</a>
+                        </video><a class="project-link"
+   href="video.html"
+   style="margin-top: 20px;">
+    Open video page ↗
+</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- YOUR COMMENTS -->
+        <section class="chapter chapter-cream"
+                 id="comments"
+                 aria-labelledby="comments-title">
+
+            <div class="chapter-inner">
+                <div class="comments-grid">
+                    <div class="comments-intro">
+                        <h2 id="comments-title">Your Comments</h2>
+
+                        <p>
+                            Which part of the e-book or 3D models caught your attention?
+                            I’d love to hear what you enjoyed or what I could improve.
+                        </p>
+                    </div>
+
+                <iframe
+    title="Your Comments | Muhamad Haziq’s Portfolio"
+    src="https://docs.google.com/forms/d/e/1FAIpQLSe-uw1j1gTSwt5r9oXI2OBgbfToX2sOvoniStPKL73e6s_oFA/viewform?embedded=true"
+    width="640"
+    height="786"
+    loading="lazy"
+    style="display: block; width: 100%; max-width: 640px; border: 0;">
+</iframe>
+
+<a class="project-link"
+   href="https://docs.google.com/forms/d/e/1FAIpQLSe-uw1j1gTSwt5r9oXI2OBgbfToX2sOvoniStPKL73e6s_oFA/viewform"
+   target="_blank"
+   rel="noopener noreferrer"
+   style="margin-top: 16px;">
+    Open form in a new tab ↗
+</a>
+
+    <a class="project-link"
+       href="comments.html"
+       style="margin-top: 20px;">
+        Open comments page ↗
+    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // CURSOR TANGAN
+        const page = document.documentElement;
+
+        function releaseHand() {
+            page.classList.remove("hand-pressed");
+        }
+
+        window.addEventListener("pointerdown", function (event) {
+            if (event.pointerType === "mouse" && event.button === 0) {
+                page.classList.add("hand-pressed");
+            }
+        });
+
+        window.addEventListener("pointerup", releaseHand);
+        window.addEventListener("pointercancel", releaseHand);
+        window.addEventListener("blur", releaseHand);
+        document.addEventListener("pointerleave", releaseHand);
+
+
+        // GAMBAR COVER
+        const ebookCover = document.getElementById("ebook-cover");
+
+        function tryOriginalCoverName() {
+            if (ebookCover.dataset.fallbackUsed) return;
+
+            ebookCover.dataset.fallbackUsed = "true";
+            ebookCover.src = "assets/images/cover depan.png";
+        }
+
+        ebookCover.addEventListener("error", tryOriginalCoverName);
+
+        if (ebookCover.complete && ebookCover.naturalWidth === 0) {
+            tryOriginalCoverName();
+        }
+
+
+        // GALERI SWIPE
+        const gallery = document.getElementById("project-strip");
+        const previousButton = document.getElementById("gallery-prev");
+        const nextButton = document.getElementById("gallery-next");
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        function updateGalleryButtons() {
+            const maxScroll = gallery.scrollWidth - gallery.clientWidth;
+
+            previousButton.disabled = gallery.scrollLeft <= 2;
+            nextButton.disabled = gallery.scrollLeft >= maxScroll - 2;
+        }
+
+        function moveGallery(direction) {
+            const firstCard = gallery.firstElementChild;
+            const cardWidth = firstCard.getBoundingClientRect().width;
+            const gap = parseFloat(getComputedStyle(gallery).columnGap) || 0;
+
+            gallery.scrollBy({
+                left: direction * (cardWidth + gap),
+                behavior: reducedMotion.matches ? "instant" : "smooth"
+            });
+        }
+
+        previousButton.addEventListener("click", function () {
+            moveGallery(-1);
+        });
+
+        nextButton.addEventListener("click", function () {
+            moveGallery(1);
+        });
+
+        gallery.addEventListener("scroll", updateGalleryButtons, {
+            passive: true
+        });
+
+        window.addEventListener("resize", updateGalleryButtons);
+        updateGalleryButtons();
+
+
+        // PILIH MODEL MELALUI DROPDOWN ATAU KAD
+        const modelChoice = document.getElementById("model-choice");
+        const modelViewer = document.getElementById("portfolio-viewer");
+        const modelStatus = document.getElementById("model-status");
+        const viewerBox = document.getElementById("model-viewer-box");
+
+        function showSelectedModel() {
+            const modelName = modelChoice.selectedOptions[0].textContent.trim();
+            const modelPath = modelChoice.value;
+
+            if (modelViewer.getAttribute("src") === modelPath) return;
+
+            modelStatus.textContent = "Loading " + modelName + "…";
+            modelViewer.setAttribute("alt", "3D model of " + modelName);
+            modelViewer.setAttribute("src", modelPath);
+        }
+
+        modelChoice.addEventListener("change", showSelectedModel);
+
+        gallery.querySelectorAll("[data-model]").forEach(function (card) {
+            card.addEventListener("click", function () {
+                modelChoice.value = card.dataset.model;
+                showSelectedModel();
+
+                modelChoice.focus({ preventScroll: true });
+
+                viewerBox.scrollIntoView({
+                    behavior: reducedMotion.matches ? "instant" : "smooth",
+                    block: "start"
+                });
+            });
+        });
+
+        modelViewer.addEventListener("load", function () {
+            const modelName = modelChoice.selectedOptions[0].textContent.trim();
+            modelStatus.textContent = modelName + " is ready to explore.";
+        });
+
+        modelViewer.addEventListener("error", function () {
+            modelStatus.textContent =
+                "Unable to load this model. Please check the file in assets/models/.";
+        });
+    </script>
+</body>
+</html>

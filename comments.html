@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+          content="Share your feedback on Muhamad Haziq’s multimedia projects.">
+
+    <title>Your Comments | Muhamad Haziq</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .comments-main {
+            padding-top: var(--nav-height, 70px);
+        }
+
+        .comments-page {
+            min-height: calc(100vh - var(--nav-height, 70px));
+        }
+
+        .comments-page h1 {
+            margin: 0 0 24px;
+            font-family: Impact, "Arial Black", sans-serif;
+            font-size: clamp(40px, 5.5vw, 76px);
+            font-weight: 900;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+            <a class="brand"
+               href="index.html#home"
+               aria-label="Muhamad Haziq, homepage">
+                MH.
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html#home">Homepage</a>
+                <a href="index.html#biodata">My Biodata</a>
+                <a href="index.html#portfolio">My Portfolio</a>
+                <a href="index.html#video">My Video</a>
+                <a href="#comments" aria-current="page">Your Comments</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="comments-main" id="main">
+        <section class="chapter chapter-cream comments-page"
+                 id="comments"
+                 aria-labelledby="comments-title">
+
+            <h1 id="comments-title">Your Comments</h1>
+
+            <p>
+                What did you think of the e-book and 3D models?
+                I’d love to hear which part you enjoyed or what I could improve.
+            </p>
+
+<iframe
+    title="Your Comments | Muhamad Haziq’s Portfolio"
+    src="https://docs.google.com/forms/d/e/1FAIpQLSe-uw1j1gTSwt5r9oXI2OBgbfToX2sOvoniStPKL73e6s_oFA/viewform?embedded=true"
+    width="640"
+    height="786"
+    loading="lazy"
+    style="display: block; width: 100%; max-width: 640px; border: 0;">
+</iframe>
+
+<a class="project-link"
+   href="https://docs.google.com/forms/d/e/1FAIpQLSe-uw1j1gTSwt5r9oXI2OBgbfToX2sOvoniStPKL73e6s_oFA/viewform"
+   target="_blank"
+   rel="noopener noreferrer"
+   style="margin-top: 16px;">
+    Open form in a new tab ↗
+</a>
+        </section>
+    </main>
+
+    <script>
+        // Tukar bentuk cursor semasa klik kiri ditekan.
+        const page = document.documentElement;
+
+        function releaseHand() {
+            page.classList.remove("hand-pressed");
+        }
+
+        window.addEventListener("pointerdown", function (event) {
+            if (event.pointerType === "mouse" && event.button === 0) {
+                page.classList.add("hand-pressed");
+            }
+        });
+
+        window.addEventListener("pointerup", releaseHand);
+        window.addEventListener("pointercancel", releaseHand);
+        window.addEventListener("blur", releaseHand);
+        document.addEventListener("pointerleave", releaseHand);
+    </script>
+</body>
+</html>

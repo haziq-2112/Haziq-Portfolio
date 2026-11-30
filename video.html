@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+          content="Watch Muhamad Haziq’s multimedia portfolio video.">
+
+    <title>My Video | Muhamad Haziq</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .video-main {
+            padding-top: var(--nav-height, 70px);
+        }
+
+        .video-page {
+            min-height: calc(100vh - var(--nav-height, 70px));
+        }
+
+        .video-page h1 {
+            margin: 0 0 24px;
+            font-family: Impact, "Arial Black", sans-serif;
+            font-size: clamp(40px, 5.5vw, 76px);
+            font-weight: 900;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        .video-page .portfolio-video {
+            width: 100%;
+            max-width: 900px;
+            aspect-ratio: 16 / 9;
+            object-fit: contain;
+        }
+
+        .video-status {
+            margin-top: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Menu utama -->
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+            <a class="brand"
+               href="index.html#home"
+               aria-label="Muhamad Haziq, homepage">
+                MH.
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html#home">Homepage</a>
+                <a href="index.html#biodata">My Biodata</a>
+                <a href="index.html#portfolio">My Portfolio</a>
+                <a href="#video" aria-current="page">My Video</a>
+                <a href="index.html#comments">Your Comments</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="video-main" id="main">
+        <section class="chapter chapter-bordo video-page"
+                 id="video"
+                 aria-labelledby="video-title">
+
+            <h1 id="video-title">My Video</h1>
+
+            <video class="portfolio-video"
+                   id="portfolio-video"
+                   controls
+                   playsinline
+                   preload="metadata"
+                   aria-label="Muhamad Haziq’s portfolio video">
+                Your browser does not support video playback.
+            </video>
+
+            <p class="video-status" id="video-status" role="status"></p>
+        </section>
+    </main>
+
+    <script>
+        // Paparkan mesej jika fail video belum tersedia.
+        const video = document.getElementById("portfolio-video");
+        const videoStatus = document.getElementById("video-status");
+
+        video.addEventListener("error", function () {
+            videoStatus.textContent = "The portfolio video is currently unavailable.";
+        });
+
+        video.addEventListener("loadedmetadata", function () {
+            videoStatus.textContent = "";
+        });
+
+        video.src = "assets/videos/haziq-video.mp4";
+
+        // Efek cursor tangan daripada css/style.css.
+        const page = document.documentElement;
+
+        function releaseHand() {
+            page.classList.remove("hand-pressed");
+        }
+
+        window.addEventListener("pointerdown", function (event) {
+            if (event.pointerType === "mouse" && event.button === 0) {
+                page.classList.add("hand-pressed");
+            }
+        });
+
+        window.addEventListener("pointerup", releaseHand);
+        window.addEventListener("pointercancel", releaseHand);
+        window.addEventListener("blur", releaseHand);
+        document.addEventListener("pointerleave", releaseHand);
+    </script>
+</body>
+</html>

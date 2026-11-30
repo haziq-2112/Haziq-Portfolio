@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+          content="Explore Kisah Pulau Mayat Labuan, an interactive e-book featuring the 3D characters Nilam and Anding.">
+
+    <title>My Portfolio | Muhamad Haziq</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Viewer untuk fail GLB -->
+    <script type="module"
+            src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js">
+    </script>
+
+    <style>
+        /* Ruang untuk menu tetap di atas halaman */
+        .portfolio-main {
+            padding-top: var(--nav-height, 70px);
+        }
+
+        .portfolio-page {
+            min-height: calc(100vh - var(--nav-height, 70px));
+        }
+
+        .portfolio-page h1 {
+            margin: 0 0 24px;
+            font-family: Impact, "Arial Black", sans-serif;
+            font-size: clamp(40px, 5.5vw, 76px);
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        .portfolio-page .project-heading {
+            margin: 0 0 10px;
+            font: 700 clamp(22px, 2.5vw, 32px) / 1.3 "Segoe UI", Arial, sans-serif;
+            text-transform: none;
+        }
+
+        /* Galeri melintang */
+        .gallery-shell {
+            width: 100%;
+            max-width: 720px;
+            margin: 24px 0 44px;
+        }
+
+        .gallery-controls {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .gallery-controls button {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            border: 1px solid var(--green);
+            border-radius: 50%;
+            background: var(--green);
+            color: var(--cream);
+            font-size: 28px;
+            line-height: 1;
+        }
+
+        .gallery-controls button:disabled {
+            opacity: 0.35;
+        }
+
+        .project-strip {
+            display: flex;
+            align-items: stretch;
+            gap: 16px;
+            width: 100%;
+            overflow-x: auto;
+            padding: 6px 4px 14px;
+            scroll-snap-type: x mandatory;
+            scroll-padding-inline: 4px;
+        }
+
+        .gallery-tile {
+            display: flex;
+            flex: 0 0 min(260px, 78%);
+            flex-direction: column;
+            overflow: hidden;
+            padding: 0;
+            border: 1px solid var(--green);
+            border-radius: 8px;
+            background: var(--green);
+            color: var(--cream);
+            font: inherit;
+            text-align: left;
+            text-decoration: none;
+            scroll-snap-align: start;
+        }
+
+        .gallery-tile img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .model-name {
+            display: grid;
+            flex: 1;
+            place-items: center;
+            padding: 20px;
+            font: bold clamp(34px, 5vw, 54px) Georgia, serif;
+        }
+
+        .card-caption {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: auto;
+            padding: 14px 16px;
+            font-weight: 600;
+        }
+
+        .gallery-tile:hover .card-caption,
+        .gallery-tile:focus-visible .card-caption {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .anding-card {
+            background: var(--bordo);
+        }
+
+        .environment-card {
+            background: var(--cream);
+            color: var(--green);
+        }
+
+        /* Viewer 3D */
+        #model-controls {
+            margin: 14px 0;
+        }
+
+        #portfolio-viewer {
+            display: block;
+            width: 100%;
+            max-width: 900px;
+            height: clamp(320px, 55vh, 520px);
+            border-radius: 12px;
+            background: #f9eadb;
+        }
+
+        #model-status {
+            min-height: 1.5em;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Menu utama -->
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+            <a class="brand"
+               href="index.html#home"
+               aria-label="Muhamad Haziq, homepage">
+                MH.
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html#home">Homepage</a>
+                <a href="index.html#biodata">My Biodata</a>
+                <a href="#portfolio" aria-current="page">My Portfolio</a>
+                <a href="index.html#video">My Video</a>
+                <a href="index.html#comments">Your Comments</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="portfolio-main" id="main">
+        <section class="chapter chapter-cream portfolio-page"
+                 id="portfolio"
+                 aria-labelledby="portfolio-title">
+
+            <h1 id="portfolio-title">My Portfolio</h1>
+
+            <h2 class="project-heading">Kisah Pulau Mayat Labuan</h2>
+
+            <p>
+                Our group is bringing a Labuan folktale into an interactive
+                storybook. Read the e-book to follow Nilam and Anding’s story,
+                then explore the characters and their coastal environment in 3D.
+            </p>
+
+            <!-- Empat kad projek -->
+            <div class="gallery-shell">
+                <div class="gallery-controls">
+                    <button id="gallery-prev"
+                            type="button"
+                            aria-label="Previous project"
+                            aria-controls="project-strip"
+                            disabled>
+                        ‹
+                    </button>
+
+                    <button id="gallery-next"
+                            type="button"
+                            aria-label="Next project"
+                            aria-controls="project-strip">
+                        ›
+                    </button>
+                </div>
+
+                <div class="project-strip"
+                     id="project-strip"
+                     role="region"
+                     aria-label="Project gallery"
+                     tabindex="0">
+
+                    <!-- Kad 1: E-book -->
+                    <a class="gallery-tile"
+                       href="https://heyzine.com/flip-book/20bb2e76b5.html"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <img id="ebook-cover"
+                             src="assets/images/pulau-mayat-cover.png"
+                             alt="Kisah Pulau Mayat Labuan"
+                             width="1410"
+                             height="2000">
+
+                        <span class="card-caption">
+                            Read the e-book
+                            <span aria-hidden="true">↗</span>
+                        </span>
+                    </a>
+
+                    <!-- Kad 2: Nilam -->
+                    <button class="gallery-tile"
+                            type="button"
+                            data-model="assets/models/Nilam.glb"
+                            aria-controls="portfolio-viewer">
+
+                        <strong class="model-name">Nilam</strong>
+
+                        <span class="card-caption">
+                            View 3D character
+                            <span aria-hidden="true">↓</span>
+                        </span>
+                    </button>
+
+                    <!-- Kad 3: Anding -->
+                    <button class="gallery-tile anding-card"
+                            type="button"
+                            data-model="assets/models/Anding.glb"
+                            aria-controls="portfolio-viewer">
+
+                        <strong class="model-name">Anding</strong>
+
+                        <span class="card-caption">
+                            View 3D character
+                            <span aria-hidden="true">↓</span>
+                        </span>
+                    </button>
+
+                    <!-- Kad 4: Environment -->
+                    <button class="gallery-tile environment-card"
+                            type="button"
+                            data-model="assets/models/3D-Enviroment.glb"
+                            aria-controls="portfolio-viewer">
+
+                        <strong class="model-name">Labuan</strong>
+
+                        <span class="card-caption">
+                            View 3D environment
+                            <span aria-hidden="true">↓</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Satu viewer untuk ketiga-tiga model -->
+            <section id="model-viewer-box" aria-labelledby="viewer-title">
+                <h2 class="project-heading" id="viewer-title">
+                    Explore the 3D Models
+                </h2>
+
+                <label for="model-choice">Choose a model:</label>
+
+                <select id="model-choice">
+                    <option value="assets/models/Nilam.glb">Nilam</option>
+                    <option value="assets/models/Anding.glb">Anding</option>
+                    <option value="assets/models/3D-Enviroment.glb">
+                        3D Environment
+                    </option>
+                </select>
+
+                <p id="model-controls">
+                    Drag to rotate. Scroll or pinch to zoom.
+                </p>
+
+                <model-viewer
+                    id="portfolio-viewer"
+                    src="assets/models/Nilam.glb"
+                    alt="3D model of Nilam"
+                    aria-describedby="model-controls"
+                    camera-controls
+                    touch-action="pan-y"
+                    loading="lazy">
+                </model-viewer>
+
+                <p id="model-status" role="status"></p>
+            </section>
+        </section>
+    </main>
+
+    <script>
+        // Cursor tangan ketika klik kiri ditekan.
+        const page = document.documentElement;
+
+        function releaseHand() {
+            page.classList.remove("hand-pressed");
+        }
+
+        window.addEventListener("pointerdown", function (event) {
+            if (event.pointerType === "mouse" && event.button === 0) {
+                page.classList.add("hand-pressed");
+            }
+        });
+
+        window.addEventListener("pointerup", releaseHand);
+        window.addEventListener("pointercancel", releaseHand);
+        window.addEventListener("blur", releaseHand);
+        document.addEventListener("pointerleave", releaseHand);
+
+
+        // Sokong kedua-dua nama fail cover yang digunakan dalam projek.
+        const ebookCover = document.getElementById("ebook-cover");
+
+        function tryOriginalCoverName() {
+            if (ebookCover.dataset.fallbackUsed) return;
+
+            ebookCover.dataset.fallbackUsed = "true";
+            ebookCover.src = "assets/images/cover depan.png";
+        }
+
+        ebookCover.addEventListener("error", tryOriginalCoverName);
+
+        if (ebookCover.complete && ebookCover.naturalWidth === 0) {
+            tryOriginalCoverName();
+        }
+
+
+        // Galeri boleh diswipe atau digerakkan dengan anak panah.
+        const gallery = document.getElementById("project-strip");
+        const previousButton = document.getElementById("gallery-prev");
+        const nextButton = document.getElementById("gallery-next");
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        function updateGalleryButtons() {
+            const maxScroll = gallery.scrollWidth - gallery.clientWidth;
+
+            previousButton.disabled = gallery.scrollLeft <= 2;
+            nextButton.disabled = gallery.scrollLeft >= maxScroll - 2;
+        }
+
+        function moveGallery(direction) {
+            const cardWidth = gallery.firstElementChild.getBoundingClientRect().width;
+            const gap = parseFloat(getComputedStyle(gallery).columnGap) || 0;
+
+            gallery.scrollBy({
+                left: direction * (cardWidth + gap),
+                behavior: reducedMotion.matches ? "instant" : "smooth"
+            });
+        }
+
+        previousButton.addEventListener("click", function () {
+            moveGallery(-1);
+        });
+
+        nextButton.addEventListener("click", function () {
+            moveGallery(1);
+        });
+
+        gallery.addEventListener("scroll", updateGalleryButtons, { passive: true });
+        window.addEventListener("resize", updateGalleryButtons);
+        updateGalleryButtons();
+
+
+        // Kad dan dropdown menggunakan viewer yang sama.
+        const modelChoice = document.getElementById("model-choice");
+        const modelViewer = document.getElementById("portfolio-viewer");
+        const modelStatus = document.getElementById("model-status");
+        const viewerBox = document.getElementById("model-viewer-box");
+
+        function selectedModelName() {
+            return modelChoice.selectedOptions[0].textContent.trim();
+        }
+
+        function showSelectedModel() {
+            const path = modelChoice.value;
+
+            if (modelViewer.getAttribute("src") === path) return;
+
+            const name = selectedModelName();
+
+            modelStatus.textContent = "Loading " + name + "…";
+            modelViewer.setAttribute("alt", "3D model of " + name);
+            modelViewer.setAttribute("src", path);
+        }
+
+        modelChoice.addEventListener("change", showSelectedModel);
+
+        gallery.querySelectorAll("[data-model]").forEach(function (card) {
+            card.addEventListener("click", function () {
+                modelChoice.value = card.dataset.model;
+                showSelectedModel();
+
+                modelChoice.focus({ preventScroll: true });
+                viewerBox.scrollIntoView({
+                    behavior: reducedMotion.matches ? "instant" : "smooth",
+                    block: "start"
+                });
+            });
+        });
+
+        modelViewer.addEventListener("load", function () {
+            modelStatus.textContent = selectedModelName() + " is ready to explore.";
+        });
+
+        modelViewer.addEventListener("error", function () {
+            modelStatus.textContent =
+                "Unable to load this model. Please check the file in assets/models/.";
+        });
+    </script>
+</body>
+</html>
