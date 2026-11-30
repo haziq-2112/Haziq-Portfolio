@@ -1,280 +1,504 @@
 "use strict";
 
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const page = document.body.dataset.page;
+const isHome = page === "home";
 
-function scrollBehavior() {
-    return reducedMotion.matches ? "instant" : "smooth";
+const formUrl =
+    "https://docs.google.com/forms/d/e/1FAIpQLSe-uw1j1gTSwt5r9oXI2OBgbfToX2sOvoniStPKL73e6s_oFA/viewform";
+
+const pages = [
+    ["home", "Homepage"],
+    ["biodata", "My Biodata"],
+    ["portfolio", "My Portfolio"],
+    ["video", "My Video"],
+    ["comments", "Your Comments"]
+];
+
+const timetable = [
+    ["Monday", "8:00 am to 11:00 am", "IM22503 · Multimedia Web Programming", "Lecture"],
+    ["Monday", "2:00 pm to 5:00 pm", "IM22503 · Multimedia Web Programming", "Tutorial"],
+    ["Tuesday", "9:00 am to 10:00 am", "IT32603 · Augmented Reality", "Tutorial"],
+    ["Wednesday", "8:00 am to 11:00 am", "IM32303 · Computer Graphics", "Lecture"],
+    ["Thursday", "9:30 am to 11:00 am", "IM32303 · Computer Graphics", "Tutorial"],
+    ["Thursday", "2:00 pm to 5:00 pm", "IT32603 · Augmented Reality", "Lecture"],
+    ["Friday", "8:00 am to 11:00 am", "IP00903 · Principles of Accounting", "Lecture"],
+    ["Friday", "2:00 pm to 5:00 pm", "IT32503 · Cyber Security", "Lecture"]
+];
+
+const contacts = [
+    {
+        name: "Instagram",
+        url: "https://www.instagram.com/mohaziq_21/",
+        icon: `
+            <rect x="3" y="3" width="18" height="18" rx="5"
+                  fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="12" cy="12" r="4"
+                    fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="17.5" cy="6.5" r="1.2"/>`
+    },
+    {
+        name: "LinkedIn",
+        url: "https://www.linkedin.com/in/muhamad-haziq-nasir-8b0692334",
+        icon: `
+            <circle cx="5" cy="5" r="2"/>
+            <path d="M3 9h4v12H3zm6 0h4v1.7C14 9.4 15.3 9 17 9c3
+                     0 4 2 4 5v7h-4v-7c0-1.4-.5-2-1.6-2-1.5 0-2.4
+                     1-2.4 3v6H9z"/>`
+    },
+    {
+        name: "Email",
+        url: "mailto:haziqallstarz@gmail.com",
+        icon: `
+            <g fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="5" width="20" height="14" rx="2"/>
+                <path d="m3 7 9 7 9-7"/>
+            </g>`
+    },
+    {
+        name: "Facebook",
+        url: "https://www.facebook.com/share/1DxknMHRUX/",
+        icon: `
+            <path d="M14 22v-9h3l.5-4H14V7.2c0-1.1.4-1.8
+                     1.9-1.8H18V2.2C17.3 2.1 16.1 2 15 2c-3.1
+                     0-5 1.9-5 5v2H7v4h3v9z"/>`
+    },
+    {
+        name: "Telegram",
+        url: "https://t.me/mohaziq_21",
+        icon: `
+            <path d="m2 11 19-8c.8-.3 1.3.2 1.1 1.1l-3.2
+                     16c-.2 1-1 1.2-1.8.6l-5.3-4-2.5
+                     2.4.5-4.6 8.5-8-10.5 6.6-5.4-1.6z"/>`
+    }
+];
+
+function socialLinks() {
+    const links = contacts.map(contact => `
+        <a href="${contact.url}" aria-label="${contact.name}" title="${contact.name}">
+            <svg viewBox="0 0 24 24" aria-hidden="true">${contact.icon}</svg>
+        </a>
+    `);
+
+    return `<div class="socials">${links.join("")}</div>`;
 }
 
+function navLinks() {
+    return pages.map(([id, label]) => {
+        let href = `${id}.html`;
 
-// 1. Cursor tangan
-function setupCursor() {
-    const page = document.documentElement;
+        if (isHome) {
+            href = `#${id}`;
+        } else if (id === "home") {
+            href = "index.html#home";
+        }
 
-    function releaseHand() {
-        page.classList.remove("hand-pressed");
+        const current = id === page
+            ? ` aria-current="${isHome ? "location" : "page"}"`
+            : "";
+
+        return `<a href="${href}" data-nav="${id}"${current}>${label}</a>`;
+    }).join("");
+}
+
+function setupHeader() {
+    const header = document.getElementById("site-header");
+
+    header.innerHTML = `
+        <div class="topbar">
+            <a class="brand" href="${isHome ? "#home" : "index.html#home"}"
+               aria-label="Muhamad Haziq, homepage">MH.</a>
+
+            <nav class="desktop-nav" aria-label="Main navigation">
+                ${navLinks()}
+            </nav>
+
+            <button class="menu-toggle" type="button" aria-label="Open menu"
+                    aria-controls="sidebar" aria-expanded="false">☰</button>
+        </div>
+
+        <aside class="sidebar" id="sidebar" hidden>
+            <nav aria-label="Sidebar navigation">${navLinks()}</nav>
+            ${socialLinks()}
+        </aside>
+    `;
+
+    const button = header.querySelector(".menu-toggle");
+    const sidebar = header.querySelector(".sidebar");
+
+    function setOpen(open) {
+        sidebar.hidden = !open;
+        button.textContent = open ? "×" : "☰";
+        button.setAttribute("aria-expanded", String(open));
+        button.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     }
 
-    window.addEventListener("pointerdown", function (event) {
-        if (event.pointerType === "mouse" && event.button === 0) {
-            page.classList.add("hand-pressed");
-        }
+    button.addEventListener("click", () => setOpen(sidebar.hidden));
+
+    sidebar.addEventListener("click", event => {
+        if (event.target.closest("a")) setOpen(false);
     });
 
-    window.addEventListener("pointerup", releaseHand);
-    window.addEventListener("pointercancel", releaseHand);
-    window.addEventListener("blur", releaseHand);
-    document.addEventListener("pointerleave", releaseHand);
+    document.addEventListener("click", event => {
+        if (!header.contains(event.target)) setOpen(false);
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && !sidebar.hidden) {
+            setOpen(false);
+            button.focus();
+        }
+    });
 }
 
+function biodataContent() {
+    const rows = timetable.map(row => {
+        const cells = row.map(value => `<td>${value}</td>`).join("");
+        return `<tr>${cells}</tr>`;
+    }).join("");
 
-// 2. Cover e-book
-function setupBookCover() {
-    const cover = document.getElementById("ebook-cover");
-    if (!cover) return;
+    return `
+        <p>
+            I’m Muhamad Haziq, a Multimedia Technology student from Tuaran, Sabah.
+            I study at Universiti Malaysia Sabah in Labuan. My work includes
+            digital storybooks, Blender characters and group video productions.
+        </p>
 
-    function useOriginalFilename() {
-        if (cover.dataset.fallbackUsed) return;
+        <h3>Skills &amp; Interests</h3>
+        <p>
+            I use Blender for 3D modelling and animation, and HTML, CSS and
+            JavaScript for web development. I also enjoy video editing,
+            graphic design and augmented reality.
+        </p>
 
-        cover.dataset.fallbackUsed = "true";
-        cover.src = "assets/images/cover depan.png";
+        ${socialLinks()}
+
+        <h3>My Class Timetable</h3>
+        <div class="table-scroll" role="region"
+             aria-label="Class timetable" tabindex="0">
+            <table>
+                <caption>Semester 1, 2026/2027 · Section 1</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Day</th>
+                        <th scope="col">Time</th>
+                        <th scope="col">Course</th>
+                        <th scope="col">Class</th>
+                    </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+            </table>
+        </div>
+    `;
+}
+
+function imageTile(title, image, alt, url, action) {
+    return `
+        <a class="gallery-tile" href="${url}" target="_blank" rel="noopener">
+            <span class="tile-media">
+                <img src="${image}" alt="${alt}" loading="lazy">
+            </span>
+            <span class="tile-name">${title}</span>
+            <span class="tile-action">${action} ↗</span>
+        </a>
+    `;
+}
+
+function characterTile(name) {
+    return `
+        <button class="gallery-tile" type="button" data-character="${name}"
+                aria-controls="character-viewer" aria-pressed="false">
+            <span class="tile-media character" aria-hidden="true">
+                <span>${name}</span>
+            </span>
+            <span class="tile-name">${name}</span>
+            <span class="tile-action">Explore in 3D</span>
+        </button>
+    `;
+}
+
+function portfolioContent() {
+    return `
+        <p>
+            Read our Labuan folktale, explore its characters in 3D, or
+            select a group project to watch a video or open a poster.
+        </p>
+
+        <div class="gallery-controls">
+            <button type="button" data-direction="-1"
+                    aria-label="Previous project" aria-controls="project-gallery">‹</button>
+            <button type="button" data-direction="1"
+                    aria-label="Next project" aria-controls="project-gallery">›</button>
+        </div>
+
+        <div class="gallery" id="project-gallery" tabindex="0"
+             role="region" aria-label="Project gallery">
+            ${imageTile(
+                "Kisah Pulau Mayat Labuan",
+                "assets/images/pulau-mayat-cover.png",
+                "Illustrated cover of the Labuan folktale",
+                "https://heyzine.com/flip-book/20bb2e76b5.html",
+                "Read the e-book"
+            )}
+            ${characterTile("Nilam")}
+            ${characterTile("Anding")}
+            ${imageTile(
+                "Group Animation Project",
+                "https://i.ytimg.com/vi/q1wc0GZVgG8/hqdefault.jpg",
+                "",
+                "https://youtu.be/q1wc0GZVgG8",
+                "Watch on YouTube"
+            )}
+            ${imageTile(
+                "Group Video Production Project",
+                "https://i.ytimg.com/vi/1yq06rYM4nM/hqdefault.jpg",
+                "",
+                "https://youtu.be/1yq06rYM4nM",
+                "Watch on YouTube"
+            )}
+            ${imageTile(
+                "FloodSense Alert System",
+                "assets/images/floodsense-team.jpeg",
+                "Our group presenting the flood alert prototype",
+                "assets/images/floodsense-poster.jpeg",
+                "View prototype poster"
+            )}
+            ${imageTile(
+                "JAKMAS × SPRM",
+                "assets/images/integrity-poster.png",
+                "Integrity Engagement Visit event poster",
+                "assets/images/integrity-poster.png",
+                "View event poster"
+            )}
+        </div>
+
+        <div class="viewer-panel" id="character-viewer"></div>
+        <p id="viewer-status" role="status"></p>
+    `;
+}
+
+function videoContent() {
+    return `
+        <h3>Meet Muhamad Haziq</h3>
+        <p>
+            Get to know me and the multimedia skills I’ve learned
+            while studying at UMS Labuan.
+        </p>
+
+        <video class="intro-video" controls playsinline preload="metadata"
+               aria-label="Video introduction by Muhamad Haziq">
+            <source src="assets/videos/haziq-introduction.mp4" type="video/mp4">
+            <source src="videos/haziq-introduction.mp4" type="video/mp4">
+        </video>
+
+        <a class="text-link" data-video-link hidden>Open introduction video ↗</a>
+        <p data-video-status role="status"></p>
+    `;
+}
+
+function setupVideo() {
+    const video = document.querySelector(".intro-video");
+    if (!video) return;
+
+    const link = document.querySelector("[data-video-link]");
+    const status = document.querySelector("[data-video-status]");
+    const sources = video.querySelectorAll("source");
+
+    function showLink() {
+        if (!video.currentSrc) return;
+        link.href = video.currentSrc;
+        link.hidden = false;
+        link.style.display = "inline-block";
+        status.textContent = "";
     }
 
-    cover.addEventListener("error", useOriginalFilename);
+    function showError() {
+        link.hidden = true;
+        link.style.display = "none";
+        status.textContent = "The introduction video could not be loaded.";
+    }
 
-    if (cover.complete && cover.naturalWidth === 0) {
-        useOriginalFilename();
+    link.style.display = "none";
+    video.addEventListener("loadedmetadata", showLink);
+    video.addEventListener("error", showError);
+    sources[sources.length - 1].addEventListener("error", showError);
+
+    if (video.readyState >= 1) showLink();
+}
+
+function commentsContent() {
+    return `
+        <p>
+            Which part of my portfolio caught your attention?
+            I’d love to hear your thoughts on the e-book, characters or videos.
+        </p>
+
+        <iframe class="form-frame"
+                src="${formUrl}?embedded=true"
+                title="Portfolio feedback form"
+                loading="lazy"></iframe>
+
+        <a class="text-link" href="${formUrl}" target="_blank" rel="noopener">
+            Open form in a new tab ↗
+        </a>
+    `;
+}
+
+function renderSections() {
+    const content = {
+        biodata: biodataContent,
+        portfolio: portfolioContent,
+        video: videoContent,
+        comments: commentsContent
+    };
+
+    const heading = isHome ? "h2" : "h1";
+
+    for (const section of document.querySelectorAll("[data-section]")) {
+        const id = section.dataset.section;
+        const title = pages.find(([key]) => key === id)[1];
+        const pageLink = isHome
+            ? `<p><a class="text-link" href="${id}.html">Open ${id} page ↗</a></p>`
+            : "";
+
+        section.innerHTML = `
+            <div class="chapter-inner">
+                <${heading} class="chapter-title" id="${id}-title">${title}</${heading}>
+                ${content[id]()}
+                ${pageLink}
+            </div>
+        `;
     }
 }
 
-
-// 3. Butang galeri dan swipe
 function setupGallery() {
-    const gallery = document.getElementById("project-strip");
-    const previous = document.getElementById("gallery-prev");
-    const next = document.getElementById("gallery-next");
+    const gallery = document.querySelector(".gallery");
+    if (!gallery) return;
 
-    if (!gallery || !previous || !next) return;
+    for (const button of document.querySelectorAll("[data-direction]")) {
+        button.addEventListener("click", () => {
+            const width = gallery.firstElementChild.getBoundingClientRect().width;
+            const gap = parseFloat(getComputedStyle(gallery).columnGap) || 0;
+            const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    function updateButtons() {
-        const maximum = gallery.scrollWidth - gallery.clientWidth;
-
-        previous.disabled = gallery.scrollLeft <= 2;
-        next.disabled = gallery.scrollLeft >= maximum - 2;
-    }
-
-    function moveGallery(direction) {
-        const card = gallery.firstElementChild;
-        if (!card) return;
-
-        const width = card.getBoundingClientRect().width;
-        const gap = parseFloat(getComputedStyle(gallery).columnGap) || 0;
-
-        gallery.scrollBy({
-            left: direction * (width + gap),
-            behavior: scrollBehavior()
+            gallery.scrollBy({
+                left: Number(button.dataset.direction) * (width + gap),
+                behavior: reducedMotion ? "auto" : "smooth"
+            });
         });
     }
 
-    previous.addEventListener("click", () => moveGallery(-1));
-    next.addEventListener("click", () => moveGallery(1));
+    const panel = document.getElementById("character-viewer");
+    const status = document.getElementById("viewer-status");
+    let selectedButton;
+    let viewerModule;
 
-    gallery.addEventListener("scroll", updateButtons, { passive: true });
-    window.addEventListener("resize", updateButtons);
+    gallery.addEventListener("click", async event => {
+        const button = event.target.closest("button[data-character]");
+        if (!button || button === selectedButton) return;
 
-    updateButtons();
-}
+        selectedButton = button;
+        const name = button.dataset.character;
 
-
-// 4. Pilih model GLB
-function setupModelViewer() {
-    const choice = document.getElementById("model-choice");
-    const stage = document.getElementById("model-stage");
-    const status = document.getElementById("model-status");
-    const viewerBox = document.getElementById("model-viewer-box");
-    const gallery = document.getElementById("project-strip");
-
-    if (!choice || !stage || !status || !viewerBox || !gallery) return;
-
-    let requestNumber = 0;
-    let activeViewer = null;
-
-    async function loadSelectedModel() {
-        const currentRequest = ++requestNumber;
-        const path = choice.value;
-
-        if (!path) {
-            activeViewer = null;
-            stage.replaceChildren();
-            status.textContent = "";
-            return;
+        for (const item of gallery.querySelectorAll("[data-character]")) {
+            item.setAttribute("aria-pressed", String(item === button));
         }
 
-        if (activeViewer && activeViewer.getAttribute("src") === path) {
-            return;
+        panel.replaceChildren();
+        status.textContent = `Loading ${name}…`;
+
+        function showError() {
+            if (selectedButton !== button) return;
+            selectedButton = undefined;
+            button.setAttribute("aria-pressed", "false");
+            panel.replaceChildren();
+            status.textContent = `Unable to load ${name}. Select the character to try again.`;
         }
-
-        const name = choice.selectedOptions[0].textContent.trim();
-
-        activeViewer = null;
-        stage.replaceChildren();
-        status.textContent = "Loading " + name + "…";
 
         try {
-            // Library 3D dimuatkan selepas model pertama dipilih.
-            await import(
-                "https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"
-            );
+            if (!viewerModule) {
+                viewerModule = import(
+                    "https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"
+                ).catch(error => {
+                    viewerModule = undefined;
+                    throw error;
+                });
+            }
 
-            // Jika pengguna sudah memilih model lain, ikut pilihan terkini.
-            if (currentRequest !== requestNumber) return;
+            await viewerModule;
+            if (selectedButton !== button) return;
 
             const viewer = document.createElement("model-viewer");
-            viewer.setAttribute("alt", "3D model of " + name);
-            viewer.setAttribute("aria-describedby", "model-controls");
+            viewer.setAttribute("alt", `3D character model of ${name}`);
             viewer.setAttribute("camera-controls", "");
             viewer.setAttribute("touch-action", "pan-y");
-            viewer.setAttribute("loading", "eager");
+            viewer.setAttribute("shadow-intensity", "0.7");
 
-            viewer.addEventListener("load", function () {
-                if (viewer === activeViewer) {
-                    status.textContent = name + " is ready to explore.";
-                }
-            });
-
-            viewer.addEventListener("error", function () {
-                if (viewer === activeViewer) {
-                    activeViewer = null;
-                    stage.replaceChildren();
+            viewer.addEventListener("load", () => {
+                if (panel.firstElementChild === viewer) {
                     status.textContent =
-                        "Unable to load " + name + ". Select its card to try again.";
+                        `${name} is ready. Drag to rotate and pinch or scroll to zoom.`;
                 }
-            });
+            }, { once: true });
 
-            activeViewer = viewer;
-            viewer.setAttribute("src", path);
-            stage.replaceChildren(viewer);
+            viewer.addEventListener("error", () => {
+                if (panel.firstElementChild === viewer) showError();
+            }, { once: true });
+
+            viewer.setAttribute("src", `assets/models/${name}.glb`);
+            panel.replaceChildren(viewer);
         } catch {
-            if (currentRequest === requestNumber) {
-                status.textContent =
-                    "The 3D viewer could not load. Check your connection and select the model again.";
-            }
+            showError();
         }
-    }
-
-    choice.addEventListener("change", loadSelectedModel);
-
-    gallery.querySelectorAll("[data-model]").forEach(function (card) {
-        card.addEventListener("click", function () {
-            choice.value = card.dataset.model;
-            loadSelectedModel();
-
-            viewerBox.focus({ preventScroll: true });
-            viewerBox.scrollIntoView({
-                behavior: scrollBehavior(),
-                block: "start"
-            });
-        });
     });
 }
 
+function setupActiveSection() {
+    if (!isHome) return;
 
-// 5. Pemain video
-function setupVideo() {
-    const video = document.querySelector(".portfolio-video");
-    const status = document.querySelector(".video-status");
+    const sections = document.querySelectorAll("main > section[id]");
+    const links = document.querySelectorAll("[data-nav]");
+    const header = document.getElementById("site-header");
+    let scheduled = false;
 
-    if (!video || !status) return;
+    function update() {
+        const marker = header.offsetHeight + 24;
+        let active = sections[0];
 
-    function showVideoError() {
-        status.textContent = "The portfolio video is currently unavailable.";
-    }
-
-    video.addEventListener("error", showVideoError);
-
-    video.addEventListener("loadedmetadata", function () {
-        status.textContent = "";
-    });
-
-    if (video.error) showVideoError();
-}
-
-
-// 6. Paparkan kandungan empat halaman dalam Homepage
-async function loadHomeSection(section) {
-    const filename = section.dataset.pageFile;
-    const fallbackLink = section.querySelector("a");
-
-    try {
-        const response = await fetch(filename);
-
-        if (!response.ok) {
-            throw new Error("Page unavailable");
-        }
-
-        const html = await response.text();
-        const source = new DOMParser().parseFromString(html, "text/html");
-        const content = source.querySelector("[data-section-content]");
-
-        if (!content) {
-            throw new Error("Section content missing");
-        }
-
-        const copy = document.importNode(content, true);
-
-        // Pada Homepage, nama Haziq ialah h1.
-        // Tajuk setiap bahagian menjadi h2 dan subtajuk menjadi h3.
-        copy.querySelectorAll("h1, h2").forEach(function (heading) {
-            const tag = heading.tagName === "H1" ? "h2" : "h3";
-            const replacement = document.createElement(tag);
-
-            for (const attribute of heading.attributes) {
-                replacement.setAttribute(attribute.name, attribute.value);
+        for (const section of sections) {
+            if (section.getBoundingClientRect().top <= marker) {
+                active = section;
             }
-
-            replacement.append(...heading.childNodes);
-            heading.replaceWith(replacement);
-        });
-
-        const title = copy.querySelector(".section-title");
-
-        if (title && title.id) {
-            section.setAttribute("aria-labelledby", title.id);
         }
 
-        if (fallbackLink) {
-            fallbackLink.className = "project-link";
-            copy.append(fallbackLink);
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+            active = sections[sections.length - 1];
         }
 
-        section.replaceChildren(copy);
-    } catch {
-        // Pautan asal kekal tersedia jika kandungan gagal dimuatkan.
+        for (const link of links) {
+            if (link.dataset.nav === active.id) {
+                link.setAttribute("aria-current", "location");
+            } else {
+                link.removeAttribute("aria-current");
+            }
+        }
+
+        scheduled = false;
     }
-}
 
-
-// 7. Mulakan halaman
-async function startPortfolio() {
-    setupCursor();
-
-    if (document.body.dataset.page === "home") {
-        const initialHash = window.location.hash;
-        const sections = document.querySelectorAll("[data-page-file]");
-
-        await Promise.all(Array.from(sections, loadHomeSection));
-
-        // Pastikan pautan seperti index.html#comments sampai ke bahagian betul.
-        if (initialHash && window.location.hash === initialHash) {
-            const target = document.getElementById(initialHash.slice(1));
-            target?.scrollIntoView({ behavior: "instant", block: "start" });
+    function scheduleUpdate() {
+        if (!scheduled) {
+            scheduled = true;
+            requestAnimationFrame(update);
         }
     }
 
-    setupBookCover();
-    setupGallery();
-    setupModelViewer();
-    setupVideo();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    update();
 }
 
-startPortfolio();
+setupHeader();
+renderSections();
+setupVideo();
+setupGallery();
+setupActiveSection();
