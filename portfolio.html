@@ -1,123 +1,22 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0f3d3a">
     <title>My Portfolio | Muhamad Haziq</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="js/script.js" defer></script>
 </head>
-
-<body>
+<body data-page="portfolio">
     <a class="skip-link" href="#main">Skip to content</a>
+    <header id="site-header"></header>
 
-    <header class="site-header">
-        <nav class="navbar" aria-label="Main navigation">
-            <a class="brand" href="index.html#home">MH.</a>
-            <div class="nav-links">
-                <a href="index.html#home">Homepage</a>
-                <a href="biodata.html">My Biodata</a>
-                <a href="portfolio.html" aria-current="page">My Portfolio</a>
-                <a href="video.html">My Video</a>
-                <a href="comments.html">Your Comments</a>
-            </div>
-        </nav>
-    </header>
-
-    <main class="standalone-main" id="main">
-        <section class="chapter chapter-cream"
-                 id="portfolio" aria-labelledby="portfolio-title">
-
-            <div class="chapter-inner" data-section-content>
-                <h1 class="section-title" id="portfolio-title">My Portfolio</h1>
-
-                <div class="portfolio-layout">
-                    <div>
-                        <h2 class="subheading">Kisah Pulau Mayat Labuan</h2>
-                        <p>
-                            Our group is bringing a Labuan folktale into an
-                            interactive storybook. Read the e-book to follow
-                            Nilam and Anding’s story, then explore the
-                            characters and their coastal environment in 3D.
-                        </p>
-
-                        <div class="gallery-shell">
-                            <div class="gallery-controls">
-                                <button type="button" id="gallery-prev"
-                                        aria-label="Previous project"
-                                        aria-controls="project-strip" disabled>‹</button>
-
-                                <button type="button" id="gallery-next"
-                                        aria-label="Next project"
-                                        aria-controls="project-strip">›</button>
-                            </div>
-
-                            <div class="project-strip" id="project-strip"
-                                 role="region" aria-label="Project gallery"
-                                 tabindex="0">
-
-                                <a class="gallery-tile"
-                                   href="https://heyzine.com/flip-book/20bb2e76b5.html"
-                                   target="_blank" rel="noopener noreferrer">
-
-                                    <img id="ebook-cover"
-                                         src="assets/images/pulau-mayat-cover.png"
-                                         alt="Kisah Pulau Mayat Labuan"
-                                         width="1410" height="2000"
-                                         loading="lazy">
-
-                                    <span class="card-caption">
-                                        Read the e-book <span aria-hidden="true">↗</span>
-                                    </span>
-                                </a>
-
-                                <button class="gallery-tile" type="button"
-                                        data-model="assets/models/Nilam.glb"
-                                        aria-controls="model-viewer-box">
-                                    <strong class="model-name">Nilam</strong>
-                                    <span class="card-caption">View 3D character ↓</span>
-                                </button>
-
-                                <button class="gallery-tile anding-card" type="button"
-                                        data-model="assets/models/Anding.glb"
-                                        aria-controls="model-viewer-box">
-                                    <strong class="model-name">Anding</strong>
-                                    <span class="card-caption">View 3D character ↓</span>
-                                </button>
-
-                                <button class="gallery-tile environment-card" type="button"
-                                        data-model="assets/models/3D-Enviroment.glb"
-                                        aria-controls="model-viewer-box">
-                                    <strong class="model-name">Labuan</strong>
-                                    <span class="card-caption">View environment · 45 MB ↓</span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="model-viewer-box" tabindex="-1">
-                        <h2 class="subheading">Explore the 3D Models</h2>
-
-                        <label for="model-choice">Choose a model</label>
-                        <select id="model-choice">
-                            <option value="">Select a model</option>
-                            <option value="assets/models/Nilam.glb">Nilam</option>
-                            <option value="assets/models/Anding.glb">Anding</option>
-                            <option value="assets/models/3D-Enviroment.glb">
-                                3D Environment
-                            </option>
-                        </select>
-
-                        <p id="model-controls">
-                            Drag to rotate. Scroll or pinch to zoom.
-                        </p>
-
-                        <div id="model-stage"></div>
-                        <p id="model-status" role="status"></p>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <main id="main">
+        <section class="chapter" id="portfolio"
+                 data-section="portfolio" aria-labelledby="portfolio-title"></section>
     </main>
+
+    <noscript>Please enable JavaScript to view the project gallery.</noscript>
 </body>
 </html>
