@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>My Biodata | Muhamad Haziq</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
 
 <body>
@@ -12,110 +13,129 @@
 
     <header class="site-header">
         <nav class="navbar" aria-label="Main navigation">
-            <a class="brand" href="index.html#home"
-               aria-label="Muhamad Haziq, homepage">MH.</a>
-
+            <a class="brand" href="index.html#home">MH.</a>
             <div class="nav-links">
                 <a href="index.html#home">Homepage</a>
-                <a href="#biodata" aria-current="page">My Biodata</a>
-                <a href="index.html#portfolio">My Portfolio</a>
-                <a href="index.html#video">My Video</a>
-                <a href="index.html#comments">Your Comments</a>
+                <a href="biodata.html" aria-current="page">My Biodata</a>
+                <a href="portfolio.html">My Portfolio</a>
+                <a href="video.html">My Video</a>
+                <a href="comments.html">Your Comments</a>
             </div>
         </nav>
     </header>
 
-    <main id="main" style="padding-top: var(--nav-height);">
-<section class="chapter chapter-green"
-         id="biodata"
-         aria-labelledby="biodata-title">
+    <main class="standalone-main" id="main">
+        <section class="chapter chapter-green"
+                 id="biodata" aria-labelledby="biodata-title">
 
-    <div class="editorial-head">
-        <span class="editorial-arrow" aria-hidden="true">↗</span>
+            <div class="chapter-inner" data-section-content>
+                <div class="biodata-grid">
+                    <div class="biodata-intro">
+                        <div class="editorial-head">
+                            <span class="editorial-arrow" aria-hidden="true">↗</span>
 
-        <div>
-            <h2 id="biodata-title">/MY BIODATA</h2>
+                            <div>
+                                <h1 class="section-title" id="biodata-title">
+                                    /My Biodata
+                                </h1>
 
-            <p class="editorial-lead">
-                I’m Muhamad Haziq, a Multimedia Technology student from
-                Tuaran, Sabah. I study at Universiti Malaysia Sabah in
-                Labuan, where I work with digital books, 3D characters
-                and interactive environments.
-            </p>
-        </div>
-    </div>
+                                <p>
+                                    I’m Muhamad Haziq, a Multimedia Technology
+                                    student from Tuaran, Sabah. I study at
+                                    Universiti Malaysia Sabah in Labuan, where
+                                    I work with digital books, 3D characters
+                                    and interactive environments.
+                                </p>
+                            </div>
+                        </div>
 
-    <h3 id="timetable-title">My Class Timetable</h3>
+                        <h2 class="subheading">Skills &amp; interests</h2>
+                        <p>
+                            I enjoy Blender animation, video production and
+                            building interactive stories for the web.
+                        </p>
 
+                        <h2 class="subheading">Campus involvement</h2>
+                        <p>
+                            My experience with JAKMAS includes event protocol
+                            and coordinating transport and accommodation for
+                            the Kyoto delegation.
+                        </p>
+                    </div>
 
-    <div class="timetable-wrap"
-         role="region"
-         aria-labelledby="timetable-title"
-         tabindex="0">
+                    <div class="biodata-schedule">
+                        <h2 class="subheading" id="timetable-title">
+                            My Class Timetable
+                        </h2>
 
-        <table class="timetable">
-            <caption>Semester 1, 2026/2027 · Section 1</caption>
-            <thead>
-                <tr>
-                    <th scope="col">Day</th>
-                    <th scope="col">Time</th>
-                    <th scope="col">Course</th>
-                    <th scope="col">Class</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Monday</td>
-                    <td>8:00 am – 11:00 am</td>
-                    <td>IM22503 · Multimedia Web Programming</td>
-                    <td>Lecture</td>
-                </tr>
-                <tr>
-                    <td>Monday</td>
-                    <td>2:00 pm – 5:00 pm</td>
-                    <td>IM22503 · Multimedia Web Programming</td>
-                    <td>Tutorial</td>
-                </tr>
-                <tr>
-                    <td>Tuesday</td>
-                    <td>9:00 am – 10:00 am</td>
-                    <td>IT32603 · Augmented Reality</td>
-                    <td>Tutorial</td>
-                </tr>
-                <tr>
-                    <td>Wednesday</td>
-                    <td>8:00 am – 11:00 am</td>
-                    <td>IM32303 · Computer Graphics</td>
-                    <td>Lecture</td>
-                </tr>
-                <tr>
-                    <td>Thursday</td>
-                    <td>9:30 am – 11:00 am</td>
-                    <td>IM32303 · Computer Graphics</td>
-                    <td>Tutorial</td>
-                </tr>
-                <tr>
-                    <td>Thursday</td>
-                    <td>2:00 pm – 5:00 pm</td>
-                    <td>IT32603 · Augmented Reality</td>
-                    <td>Lecture</td>
-                </tr>
-                <tr>
-                    <td>Friday</td>
-                    <td>8:00 am – 11:00 am</td>
-                    <td>IP00903 · Principles of Accounting</td>
-                    <td>Lecture</td>
-                </tr>
-                <tr>
-                    <td>Friday</td>
-                    <td>2:00 pm – 5:00 pm</td>
-                    <td>IT32503 · Cyber Security</td>
-                    <td>Lecture</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
+                        <div class="timetable-wrap" role="region"
+                             aria-labelledby="timetable-title" tabindex="0">
+                            <table class="timetable">
+                                <caption>Semester 1, 2026/2027 · Section 1</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Day</th>
+                                        <th scope="col">Time</th>
+                                        <th scope="col">Course</th>
+                                        <th scope="col">Class</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Monday</td>
+                                        <td>8:00 am – 11:00 am</td>
+                                        <td>IM22503 · Multimedia Web Programming</td>
+                                        <td>Lecture</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Monday</td>
+                                        <td>2:00 pm – 5:00 pm</td>
+                                        <td>IM22503 · Multimedia Web Programming</td>
+                                        <td>Tutorial</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Tuesday</td>
+                                        <td>9:00 am – 10:00 am</td>
+                                        <td>IT32603 · Augmented Reality</td>
+                                        <td>Tutorial</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Wednesday</td>
+                                        <td>8:00 am – 11:00 am</td>
+                                        <td>IM32303 · Computer Graphics</td>
+                                        <td>Lecture</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Thursday</td>
+                                        <td>9:30 am – 11:00 am</td>
+                                        <td>IM32303 · Computer Graphics</td>
+                                        <td>Tutorial</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Thursday</td>
+                                        <td>2:00 pm – 5:00 pm</td>
+                                        <td>IT32603 · Augmented Reality</td>
+                                        <td>Lecture</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Friday</td>
+                                        <td>8:00 am – 11:00 am</td>
+                                        <td>IP00903 · Principles of Accounting</td>
+                                        <td>Lecture</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Friday</td>
+                                        <td>2:00 pm – 5:00 pm</td>
+                                        <td>IT32503 · Cyber Security</td>
+                                        <td>Lecture</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 </body>
 </html>
