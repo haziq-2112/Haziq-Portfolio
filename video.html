@@ -1,57 +1,22 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0f3d3a">
     <title>My Video | Muhamad Haziq</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="js/script.js" defer></script>
 </head>
-
-<body>
+<body data-page="video">
     <a class="skip-link" href="#main">Skip to content</a>
+    <header id="site-header"></header>
 
-    <header class="site-header">
-        <nav class="navbar" aria-label="Main navigation">
-            <a class="brand" href="index.html#home">MH.</a>
-            <div class="nav-links">
-                <a href="index.html#home">Homepage</a>
-                <a href="biodata.html">My Biodata</a>
-                <a href="portfolio.html">My Portfolio</a>
-                <a href="video.html" aria-current="page">My Video</a>
-                <a href="comments.html">Your Comments</a>
-            </div>
-        </nav>
-    </header>
-
-    <main class="standalone-main" id="main">
-        <section class="chapter chapter-bordo"
-                 id="video" aria-labelledby="video-title">
-
-            <div class="chapter-inner" data-section-content>
-                <div class="video-grid">
-                    <div>
-                        <h1 class="section-title" id="video-title">My Video</h1>
-                        <p>
-                            Watch my multimedia showcase highlighting my
-                            projects, visual storytelling and interactive creations.
-                        </p>
-                    </div>
-
-                    <div class="video-player-wrap">
-                        <video class="portfolio-video"
-                               src="assets/videos/haziq-video.mp4"
-                               controls playsinline preload="none"
-                               aria-label="Muhamad Haziq’s portfolio video">
-                            <a href="assets/videos/haziq-video.mp4">
-                                Open the video file
-                            </a>
-                        </video>
-                        <p class="video-status" role="status"></p>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <main id="main">
+        <section class="chapter" id="video"
+                 data-section="video" aria-labelledby="video-title"></section>
     </main>
+
+    <noscript>Please enable JavaScript to view my introduction video.</noscript>
 </body>
 </html>
