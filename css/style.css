@@ -1,7 +1,4 @@
-/* ==================================================
-   WARNA DAN TETAPAN ASAS
-   ================================================== */
-
+/* Warna dan tetapan asas */
 :root {
     --bordo: #6c151e;
     --green: #0f3d3a;
@@ -22,7 +19,7 @@ html {
 
 body {
     margin: 0;
-    background-color: var(--cream);
+    background: var(--cream);
     color: var(--green);
     font-family: "Segoe UI", Arial, sans-serif;
     font-size: 16px;
@@ -34,9 +31,7 @@ a {
 }
 
 button,
-input,
-select,
-textarea {
+select {
     font: inherit;
 }
 
@@ -52,7 +47,7 @@ textarea {
     left: 8px;
     padding: 8px 16px;
     transform: translateY(-160%);
-    background-color: var(--cream);
+    background: var(--cream);
     color: var(--green);
 }
 
@@ -60,16 +55,12 @@ textarea {
     transform: translateY(0);
 }
 
-
-/* ==================================================
-   MENU PENUH DARI KIRI KE KANAN
-   ================================================== */
-
+/* Menu penuh */
 .site-header {
     position: fixed;
     z-index: 10;
     inset: 0 0 auto;
-    background-color: var(--green);
+    background: var(--green);
     color: var(--cream);
 }
 
@@ -91,6 +82,7 @@ textarea {
 .nav-links {
     display: grid;
     flex: 1;
+    min-width: 0;
     grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
@@ -99,7 +91,6 @@ textarea {
     place-items: center;
     min-height: 44px;
     padding: 6px;
-    color: var(--cream);
     font-size: 15px;
     font-weight: 600;
     line-height: 1.2;
@@ -109,16 +100,12 @@ textarea {
 
 .nav-links a:hover,
 .nav-links a:focus-visible,
-.nav-links a[aria-current="page"] {
+.nav-links a[aria-current] {
     text-decoration: underline;
     text-underline-offset: 5px;
 }
 
-
-/* ==================================================
-   HOMEPAGE: NAMA STATIK DI BELAKANG POTRET
-   ================================================== */
-
+/* Homepage */
 .hero {
     position: relative;
     isolation: isolate;
@@ -127,7 +114,7 @@ textarea {
     height: 95svh;
     min-height: 540px;
     max-height: 1000px;
-    background-color: var(--cream);
+    background: var(--cream);
 }
 
 .hero-title {
@@ -158,6 +145,18 @@ textarea {
     object-fit: contain;
     object-position: center bottom;
     pointer-events: none;
+    animation: portrait-enter 600ms ease-out both;
+}
+
+@keyframes portrait-enter {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 12px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
 }
 
 .hero-role,
@@ -189,14 +188,17 @@ textarea {
     line-height: 1.1;
 }
 
-
-/* ==================================================
-   SEKSYEN BIODATA, PORTFOLIO, VIDEO DAN KOMEN
-   ================================================== */
+/* Bahagian halaman */
+.standalone-main {
+    padding-top: var(--nav-height);
+}
 
 .chapter {
-    min-height: 55vh;
-    padding: clamp(48px, 6vw, 88px) clamp(20px, 5%, 72px);
+    padding: clamp(48px, 7vw, 104px) 7%;
+}
+
+.standalone-main .chapter {
+    min-height: calc(100vh - var(--nav-height));
 }
 
 .chapter-inner {
@@ -206,22 +208,22 @@ textarea {
 }
 
 .chapter-green {
-    background-color: var(--green);
+    background: var(--green);
     color: var(--cream);
 }
 
 .chapter-cream {
-    background-color: var(--cream);
+    background: var(--cream);
     color: var(--green);
 }
 
 .chapter-bordo {
-    background-color: var(--bordo);
+    background: var(--bordo);
     color: var(--cream);
 }
 
-.chapter h2 {
-    margin: 0 0 20px;
+.section-title {
+    margin: 0 0 24px;
     font-family: Impact, "Arial Black", sans-serif;
     font-size: clamp(40px, 5.5vw, 76px);
     font-weight: 900;
@@ -229,36 +231,41 @@ textarea {
     text-transform: uppercase;
 }
 
-.chapter h3 {
-    margin: 0 0 10px;
+.subheading {
+    margin: 0 0 12px;
     font-size: clamp(22px, 2.5vw, 32px);
     line-height: 1.3;
 }
 
 .chapter p {
-    max-width: 66ch;
+    max-width: 60ch;
     margin: 0 0 20px;
     font-size: clamp(16px, 1.3vw, 19px);
     line-height: 1.7;
 }
 
-
-/* ==================================================
-   BIODATA & JADUAL KULIAH (SUSUNAN PADAT)
-   ================================================== */
-
-.biodata-grid {
+.biodata-grid,
+.portfolio-layout,
+.video-grid,
+.comments-grid {
     display: grid;
-    grid-template-columns: minmax(280px, 1fr) minmax(360px, 1.45fr);
-    gap: clamp(28px, 4vw, 56px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
     align-items: start;
+    gap: clamp(28px, 4vw, 56px);
+}
+
+.biodata-grid > *,
+.portfolio-layout > *,
+.video-grid > *,
+.comments-grid > * {
+    min-width: 0;
 }
 
 .editorial-head {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(12px, 2vw, 28px);
     align-items: start;
-    gap: clamp(14px, 2vw, 28px);
 }
 
 .editorial-arrow {
@@ -266,24 +273,10 @@ textarea {
     line-height: 1;
 }
 
-.editorial-head h2 {
-    margin-bottom: 16px;
-}
-
-.editorial-head .editorial-lead {
-    margin: 0;
-}
-
-.biodata-page-link {
-    margin-top: 24px;
-}
-
-#timetable-title {
-    margin-top: 0;
-}
-
+/* Jadual kuliah */
 .timetable-wrap {
     width: 100%;
+    max-width: 100%;
     overflow-x: auto;
 }
 
@@ -300,13 +293,13 @@ textarea {
 }
 
 .timetable thead {
-    background-color: var(--cream);
+    background: var(--cream);
     color: var(--green);
 }
 
 .timetable th,
 .timetable td {
-    padding: 12px 16px;
+    padding: 10px 12px;
     border-bottom: 1px solid rgb(245 218 191 / 30%);
     vertical-align: top;
 }
@@ -315,28 +308,34 @@ textarea {
     white-space: nowrap;
 }
 
-
-/* ==================================================
-   PORTFOLIO & GALERI + VIEWER MODEL 3D
-   ================================================== */
-
-.portfolio-layout {
-    display: grid;
-    grid-template-columns: minmax(300px, 1fr) minmax(340px, 1.15fr);
-    gap: clamp(28px, 4vw, 56px);
-    align-items: start;
+/* Pautan halaman */
+.project-link {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 10px 18px;
+    border: 2px solid currentColor;
+    border-radius: 4px;
+    font-weight: 700;
+    text-decoration: none;
 }
 
+.project-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Galeri projek */
 .gallery-shell {
     width: 100%;
-    margin: 20px 0 12px;
+    max-width: 720px;
+    margin: 20px 0;
 }
 
 .gallery-controls {
     display: flex;
     justify-content: flex-end;
     gap: 8px;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }
 
 .gallery-controls button {
@@ -362,15 +361,17 @@ textarea {
     align-items: stretch;
     gap: 16px;
     width: 100%;
-    padding: 6px 4px 14px;
+    min-width: 0;
+    max-width: 100%;
     overflow-x: auto;
+    padding: 6px 4px 14px;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: 4px;
 }
 
 .gallery-tile {
     display: flex;
-    flex: 0 0 min(240px, 76%);
+    flex: 0 0 min(260px, 78%);
     flex-direction: column;
     overflow: hidden;
     padding: 0;
@@ -390,18 +391,17 @@ textarea {
     height: auto;
 }
 
-.gallery-tile .model-name {
+.model-name {
     display: grid;
     flex: 1;
     place-items: center;
-    padding: 24px 12px;
-    font: bold clamp(32px, 4vw, 50px) Georgia, serif;
+    padding: 20px;
+    font: bold clamp(34px, 5vw, 54px) Georgia, serif;
 }
 
-.gallery-tile .card-caption {
+.card-caption {
     display: flex;
     justify-content: space-between;
-    align-items: center;
     gap: 12px;
     margin-top: auto;
     padding: 14px 16px;
@@ -423,145 +423,63 @@ textarea {
     color: var(--green);
 }
 
+/* Viewer 3D */
 #model-choice {
     max-width: 100%;
-    margin: 4px 0;
+    margin: 4px 0 12px;
     padding: 8px 12px;
     border: 1px solid var(--green);
     border-radius: 4px;
-    background-color: var(--cream);
+    background: var(--cream);
     color: var(--green);
 }
 
-#portfolio-viewer {
+#model-stage model-viewer {
     display: block;
     width: 100%;
-    height: clamp(340px, 56vh, 540px);
+    max-width: 100%;
+    height: clamp(320px, 55vh, 520px);
     border-radius: 12px;
-    background-color: #f9eadb;
+    background: #f9eadb;
 }
 
 #model-status {
     margin-top: 10px;
-    min-height: 1.5em;
     font-size: 14px;
 }
 
-
-/* ==================================================
-   PAUTAN E-BOOK DAN BIODATA
-   ================================================== */
-
-.project-link {
-    display: inline-block;
-    padding: 10px 18px;
-    border: 2px solid currentColor;
-    border-radius: 4px;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.chapter-cream .project-link:hover {
-    background-color: var(--green);
-    color: var(--cream);
-}
-
-.chapter-green .project-link:hover {
-    background-color: var(--cream);
-    color: var(--green);
-}
-
-
-/* ==================================================
-   PEMAIN VIDEO (SUSUNAN DUA LAJUR)
-   ================================================== */
-
-.video-grid {
-    display: grid;
-    grid-template-columns: minmax(260px, 1fr) minmax(360px, 1.5fr);
-    gap: clamp(28px, 4vw, 56px);
-    align-items: center;
-}
-
+/* Video dan Google Form */
 .portfolio-video {
     display: block;
     width: 100%;
+    max-width: 900px;
     max-height: 75vh;
+    aspect-ratio: 16 / 9;
     border-radius: 8px;
-    background-color: #111;
+    background: #111;
+    object-fit: contain;
 }
 
-
-/* ==================================================
-   BORANG YOUR COMMENTS (SUSUNAN DUA LAJUR)
-   ================================================== */
-
-.comments-grid {
-    display: grid;
-    grid-template-columns: minmax(260px, 1fr) minmax(340px, 1.25fr);
-    gap: clamp(28px, 4vw, 56px);
-    align-items: start;
+.video-status:empty,
+#model-status:empty {
+    display: none;
 }
 
-.comment-form {
-    display: grid;
-    gap: 8px;
+.google-form {
+    display: block;
     width: 100%;
-}
-
-.comment-form label {
-    margin-top: 8px;
-    font-weight: 600;
-}
-
-.comment-form label:first-of-type {
-    margin-top: 0;
-}
-
-.comment-form input:not([type="hidden"]),
-.comment-form textarea {
-    width: 100%;
-    padding: 12px 14px;
-    border: 1px solid var(--green);
-    border-radius: 6px;
-    background-color: #fff8f0;
-    color: var(--green);
-}
-
-.comment-form textarea {
-    resize: vertical;
-}
-
-.comment-form button {
-    justify-self: start;
-    margin-top: 12px;
-    padding: 12px 22px;
+    max-width: 640px;
+    height: 786px;
     border: 0;
-    border-radius: 6px;
-    background-color: var(--green);
-    color: var(--cream);
-    font-weight: 700;
 }
 
-.comment-form button:hover {
-    background-color: var(--bordo);
-}
-
-.comment-form :focus-visible {
-    outline-color: var(--bordo);
-}
-
-
-/* ==================================================
-   RESPONSIF TABLET & TELEFON
-   ================================================== */
-
+/* Tablet dan telefon */
 @media (max-width: 900px) {
     .biodata-grid,
     .portfolio-layout,
     .video-grid,
     .comments-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -611,32 +529,26 @@ textarea {
         bottom: 3%;
         padding: 5px 8px;
         border-radius: 5px;
-        background-color: var(--cream);
+        background: var(--cream);
         font-size: 13px;
     }
 
-    .editorial-head {
-        gap: 10px;
+    .chapter {
+        padding: 48px 5%;
     }
 
     .timetable th,
     .timetable td {
-        padding: 10px 12px;
+        padding: 10px;
         font-size: 14px;
     }
 }
 
-
-/* ==================================================
-   CURSOR TANGAN HITAM DENGAN OUTLINE PUTIH
-   ================================================== */
-
+/* Cursor tangan hitam, outline putih */
 @media (any-hover: hover) and (any-pointer: fine) {
     :root {
         --hand-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M10 19V5a2 2 0 0 1 4 0v9-2a2 2 0 0 1 4 0v3-2a2 2 0 0 1 4 0v3-1a2 2 0 0 1 4 0v6c0 5-3 9-8 9h-2c-3 0-5-2-7-5l-5-7c-1.5-2 .5-4 2.5-2.5z' fill='%23000' stroke='%23fff' stroke-width='1.7' stroke-linejoin='round'/%3E%3C/svg%3E") 12 3, pointer;
-
-        --hand-tap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='%23000' stroke='%23fff' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M10 20v-7l-1-3c-.5-2 1-3 2.5-2.5l3 1.5c1 .5 1.5 1.5 1.5 3v2-1a2 2 0 0 1 4 0v2-1a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v5c0 5-3 9-8 9h-3c-3 0-5-2-7-5l-5-6c-1.5-2 .5-4 2.5-2.5z'/%3E%3Cpath d='m10 11 3 1.5v3' fill='none'/%3E%3C/g%3E%3C/svg%3E") 12 7, pointer;
-
+        --hand-tap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M10 20v-7l-1-3q0-3 3-2l3 2q1 1 1 3v1q2-4 4 0v2q2-4 4-1v2q3-3 4 0v5q0 8-8 8h-3q-3 0-7-5l-5-6q-1-4 3-2z' fill='%23000' stroke='%23fff' stroke-width='1.7' stroke-linejoin='round'/%3E%3C/svg%3E") 12 8, pointer;
         --portfolio-cursor: var(--hand-up);
     }
 
@@ -649,84 +561,14 @@ textarea {
     body * {
         cursor: var(--portfolio-cursor);
     }
-
-    input[type="text"],
-    input[type="email"],
-    textarea,
-    [contenteditable="true"] {
-        cursor: text;
-    }
-}
-/* ==================================================
-   KESERASIAN PELBAGAI PERANTI (DESKTOP, TABLET, TELEFON)
-   ================================================== */
-
-.portfolio-video {
-    aspect-ratio: 16 / 9;
-    height: auto;
-    object-fit: contain;
 }
 
-/* Skrin lebar besar (laptop / desktop besar) */
-@media (min-width: 1440px) {
-    .chapter-inner {
-        max-width: 1520px;
-    }
-
-    #portfolio-viewer {
-        height: clamp(380px, 58vh, 580px);
-    }
-}
-
-/* Tablet mendatar & skrin sederhana */
-@media (max-width: 1024px) {
-    .navbar {
-        gap: clamp(12px, 2.5vw, 32px);
-        padding: 8px clamp(14px, 3vw, 32px);
-    }
-
-    .nav-links a {
-        font-size: 14px;
-    }
-
-    .hero-portrait {
-        width: min(74vw, 620px);
-    }
-}
-
-/* Telefon dalam posisi mengiring (landscape) */
-@media (max-height: 500px) and (orientation: landscape) {
-    .hero {
-        height: auto;
-        min-height: 360px;
-        padding-top: calc(var(--nav-height) + 12px);
-        padding-bottom: 24px;
-    }
-
-    .hero-title {
-        font-size: clamp(36px, 10vw, 96px);
-    }
-
-    .hero-portrait {
-        height: 220px;
-        width: auto;
-    }
-}
-
-/* Skrin telefon sangat kecil */
-@media (max-width: 380px) {
-    .nav-links a {
-        font-size: 11px;
-        padding: 4px 1px;
-    }
-
-    .gallery-tile {
-        flex: 0 0 86%;
-    }
-}
-/* Ikut tetapan pengguna untuk mengurangkan pergerakan */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+
+    .hero-portrait {
+        animation: none;
     }
 }
