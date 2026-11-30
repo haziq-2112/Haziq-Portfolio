@@ -1,63 +1,22 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0f3d3a">
     <title>Your Comments | Muhamad Haziq</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="js/script.js" defer></script>
 </head>
-
-<body>
+<body data-page="comments">
     <a class="skip-link" href="#main">Skip to content</a>
+    <header id="site-header"></header>
 
-    <header class="site-header">
-        <nav class="navbar" aria-label="Main navigation">
-            <a class="brand" href="index.html#home">MH.</a>
-            <div class="nav-links">
-                <a href="index.html#home">Homepage</a>
-                <a href="biodata.html">My Biodata</a>
-                <a href="portfolio.html">My Portfolio</a>
-                <a href="video.html">My Video</a>
-                <a href="comments.html" aria-current="page">Your Comments</a>
-            </div>
-        </nav>
-    </header>
-
-    <main class="standalone-main" id="main">
-        <section class="chapter chapter-cream"
-                 id="comments" aria-labelledby="comments-title">
-
-            <div class="chapter-inner" data-section-content>
-                <div class="comments-grid">
-                    <div>
-                        <h1 class="section-title" id="comments-title">
-                            Your Comments
-                        </h1>
-                        <p>
-                            Which part of the e-book or 3D models caught your
-                            attention? I’d love to hear what you enjoyed or
-                            what I could improve.
-                        </p>
-                    </div>
-
-                    <div class="form-wrap">
-                        <iframe
-                            class="google-form"
-                            title="Your Comments | Muhamad Haziq’s Portfolio"
-                            src="https://docs.google.com/forms/d/e/1FAIpQLSe-uw1j1gTSwt5r9oXI2OBgbfToX2sOvoniStPKL73e6s_oFA/viewform?embedded=true"
-                            width="640" height="786" loading="lazy">
-                        </iframe>
-
-                        <a class="project-link"
-                           href="https://docs.google.com/forms/d/e/1FAIpQLSe-uw1j1gTSwt5r9oXI2OBgbfToX2sOvoniStPKL73e6s_oFA/viewform"
-                           target="_blank" rel="noopener noreferrer">
-                            Open form in a new tab ↗
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <main id="main">
+        <section class="chapter" id="comments"
+                 data-section="comments" aria-labelledby="comments-title"></section>
     </main>
+
+    <noscript>Please enable JavaScript to view the feedback form.</noscript>
 </body>
 </html>
