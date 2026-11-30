@@ -1,95 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description"
-          content="Muhamad Haziq’s multimedia portfolio featuring digital storytelling, interactive books and 3D design.">
+    <meta name="theme-color" content="#0f3d3a">
     <title>Muhamad Haziq | Multimedia Portfolio</title>
-
     <link rel="stylesheet" href="css/style.css">
     <script src="js/script.js" defer></script>
 </head>
-
 <body data-page="home">
     <a class="skip-link" href="#main">Skip to content</a>
-
-<header class="site-header">
-    <nav class="sidebar" id="sidebar" aria-label="Main navigation">
-        <div class="sidebar-top">
-            <button class="sidebar-toggle"
-                    id="menu-toggle"
-                    type="button"
-                    aria-label="Open sidebar menu"
-                    aria-expanded="false"
-                    aria-controls="sidebar-panel">
-                <span class="hamburger-lines" aria-hidden="true">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </span>
-            </button>
-        </div>
-
-        <div class="sidebar-panel" id="sidebar-panel">
-            <a class="brand" href="#home" aria-label="Muhamad Haziq, homepage">
-                MH.
-            </a>
-
-            <div class="nav-links">
-                <a href="#home" aria-current="page">Homepage</a>
-                <a href="#biodata">My Biodata</a>
-                <a href="#portfolio">My Portfolio</a>
-                <a href="#video">My Video</a>
-                <a href="#comments">Your Comments</a>
-            </div>
-        </div>
-    </nav>
-</header>
+    <header id="site-header"></header>
 
     <main id="main">
-        <section class="hero" id="home" aria-labelledby="hero-title">
-            <p class="hero-role">
-                Multimedia Technology Student<br>
-                UMS Labuan
-            </p>
+        <section class="hero" id="home" aria-labelledby="hero-name">
+            <p class="hero-intro">Multimedia Technology Student<br>UMS Labuan</p>
 
-            <h1 class="hero-title" id="hero-title">MUHAMAD HAZIQ</h1>
+            <h1 id="hero-name">
+                <span>Muhamad</span>
+                <span>Haziq</span>
+            </h1>
 
             <img class="hero-portrait"
                  src="assets/images/haziq-cutout.png"
-                 alt="Muhamad Haziq wearing a black suit">
+                 alt="Muhamad Haziq wearing a dark suit"
+                 fetchpriority="high">
 
-            <a class="scroll-link" href="#biodata">
-                Scroll down
-                <span aria-hidden="true">↓</span>
-            </a>
+            <a class="scroll-link" href="#biodata">Scroll down ↓</a>
         </section>
 
-        <!-- JavaScript membaca kandungan daripada empat halaman di bawah. -->
-        <section class="chapter chapter-green"
-                 id="biodata" data-page-file="biodata.html">
-            <h2>My Biodata</h2>
-            <a href="biodata.html">Open biodata page ↗</a>
-        </section>
-
-        <section class="chapter chapter-cream"
-                 id="portfolio" data-page-file="portfolio.html">
-            <h2>My Portfolio</h2>
-            <a href="portfolio.html">Open portfolio page ↗</a>
-        </section>
-
-        <section class="chapter chapter-bordo"
-                 id="video" data-page-file="video.html">
-            <h2>My Video</h2>
-            <a href="video.html">Open video page ↗</a>
-        </section>
-
-        <section class="chapter chapter-cream"
-                 id="comments" data-page-file="comments.html">
-            <h2>Your Comments</h2>
-            <a href="comments.html">Open comments page ↗</a>
-        </section>
+        <section class="chapter" id="biodata" data-section="biodata"
+                 aria-labelledby="biodata-title"></section>
+        <section class="chapter" id="portfolio" data-section="portfolio"
+                 aria-labelledby="portfolio-title"></section>
+        <section class="chapter" id="video" data-section="video"
+                 aria-labelledby="video-title"></section>
+        <section class="chapter" id="comments" data-section="comments"
+                 aria-labelledby="comments-title"></section>
     </main>
+
+    <noscript>Please enable JavaScript to view the projects and class timetable.</noscript>
 </body>
 </html>
